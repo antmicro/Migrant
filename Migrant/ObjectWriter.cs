@@ -238,7 +238,7 @@ namespace Antmicro.Migrant
 
         private static bool IsTypeIllegal(Type type)
         {
-            return type.IsPointer || type == typeof(IntPtr) || type == typeof(Pointer) || (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(ThreadLocal<>)) || type == typeof(SpinLock);
+            return type.IsPointer || type == typeof(IntPtr) || type == typeof(UIntPtr) || type == typeof(Pointer) || (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(ThreadLocal<>)) || type == typeof(SpinLock);
         }
 
         internal int TouchAndWriteTypeId(Type type)
