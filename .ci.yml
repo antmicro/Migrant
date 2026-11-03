@@ -1,5 +1,8 @@
 image: debian:trixie
 
+variables:
+  DEBIAN_FRONTEND: noninteractive
+
 # Triggered for main pushes, schedules etc. and on MR creation or modification
 .only_main_and_all_mrs: &only_main_and_all_mrs
   only:
