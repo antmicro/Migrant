@@ -6,6 +6,7 @@
 
 using System;
 using System.IO;
+using System.Numerics;
 using System.Text;
 
 namespace Antmicro.Migrant
@@ -236,6 +237,16 @@ namespace Antmicro.Migrant
         public void Write(Guid guid)
         {
             InnerChunkWrite(guid.ToByteArray());
+        }
+
+        /// <summary>
+        /// Writes the specified value of type <see cref="System.Numerics.BigInteger" />.
+        /// </summary>
+        public void Write(BigInteger value)
+        {
+            var bytes = value.ToByteArray();
+            Write(bytes.Length);
+            InnerChunkWrite(bytes);
         }
 
         /// <summary>

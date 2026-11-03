@@ -6,6 +6,7 @@
 
 using System;
 using System.IO;
+using System.Numerics;
 using System.Text;
 
 namespace Antmicro.Migrant
@@ -230,6 +231,14 @@ namespace Antmicro.Migrant
         public Guid ReadGuid()
         {
             return new Guid(ReadBytes(16));
+        }
+
+        /// <summary>
+        /// Reads and returns <see cref="System.Numerics.BigInteger" />.
+        /// </summary>
+        public BigInteger ReadBigInteger()
+        {
+            return new BigInteger(ReadBytes(ReadInt32()));
         }
 
         /// <summary>

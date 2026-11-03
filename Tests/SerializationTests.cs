@@ -13,6 +13,7 @@ using System.Collections.Concurrent;
 using System.Linq;
 using System.IO;
 using System.Collections.ObjectModel;
+using System.Numerics;
 
 using Antmicro.Migrant.Hooks;
 using Antmicro.Migrant.Tests.SecondModule;
@@ -827,6 +828,18 @@ namespace Antmicro.Migrant.Tests
             var withGuid = new ClassWithGuid();
             var copy = SerializerClone(withGuid);
             Assert.AreEqual(withGuid, copy);
+        }
+
+        [Test]
+        public void ShouldSerializeBigInteger()
+        {
+            var values = new[] { BigInteger.Pow(2, 64) + 5, -BigInteger.Pow(3, 100), BigInteger.Zero };
+            foreach(var value in values)
+            {
+                Assert.AreEqual(value, SerializerClone(new GenericBox<BigInteger> { Element = value }).Element);
+                Assert.AreEqual(value, SerializerClone(new Box { Element = value }).Element);
+            }
+            CollectionAssert.AreEqual(values, SerializerClone(values));
         }
 
         [Test]

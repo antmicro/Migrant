@@ -683,7 +683,7 @@ namespace Antmicro.Migrant
         private readonly Settings settings;
         internal readonly SwapList surrogatesForObjects;
         private readonly SwapList objectsForSurrogates;
-        private const byte VersionNumber = 9;
+        private const byte VersionNumber = 10;
         private const byte Magic1 = 0x32;
         private const byte Magic2 = 0x66;
         private const byte Magic3 = 0x34;
