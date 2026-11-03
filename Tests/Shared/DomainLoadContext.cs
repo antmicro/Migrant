@@ -23,11 +23,19 @@ namespace Antmicro.Migrant.Tests.Shared
             var assemblyPath = Path.Combine(domainPath, $"{assemblyName.Name}.dll");
             if (File.Exists(assemblyPath))
             {
-                return LoadFromAssemblyPath(assemblyPath);
+                return LoadFromFileCopy(assemblyPath);
             }
 
             // Missing assemblies will be searched for by a 'standard' runtime load.
             return null;
+        }
+
+        // Windows keeps a file loaded by path locked until its context is garbage collected, some time after `Unload`.
+        // Loading a copy in memory leaves the file free, so the domain's folder can be deleted right after `Unload`.
+        public Assembly LoadFromFileCopy(string path)
+        {
+            using var file = File.OpenRead(path);
+            return LoadFromStream(file);
         }
 
         private readonly string domainPath;

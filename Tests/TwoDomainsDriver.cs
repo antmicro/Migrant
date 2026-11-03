@@ -8,7 +8,6 @@ using System;
 using System.IO;
 using System.Reflection;
 using System.Linq;
-using System.Runtime.Loader;
 
 using Antmicro.Migrant.Customization;
 using Antmicro.Migrant.Tests.Shared;
@@ -43,8 +42,8 @@ namespace Antmicro.Migrant.Tests
             domain1 = new DomainLoadContext("domain1", Path.Combine(pathBase, "domain1"));
             domain2 = new DomainLoadContext("domain2", Path.Combine(pathBase, "domain2"));
 
-            var asm1 = domain1.LoadFromAssemblyPath(Path.Combine(pathBase, "domain1", "Tests.dll"));
-            var asm2 = domain2.LoadFromAssemblyPath(Path.Combine(pathBase, "domain2", "Tests.dll"));
+            var asm1 = domain1.LoadFromFileCopy(Path.Combine(pathBase, "domain1", "Tests.dll"));
+            var asm2 = domain2.LoadFromFileCopy(Path.Combine(pathBase, "domain2", "Tests.dll"));
 
             var type1 = asm1.GetType(typeof(InnerDriver).FullName);
             var type2 = asm2.GetType(typeof(InnerDriver).FullName);
@@ -100,8 +99,8 @@ namespace Antmicro.Migrant.Tests
         protected IInnerDriver testsOnDomain1;
         protected IInnerDriver testsOnDomain2;
 
-        private AssemblyLoadContext domain1;
-        private AssemblyLoadContext domain2;
+        private DomainLoadContext domain1;
+        private DomainLoadContext domain2;
     }
 
     public class InnerDriver : IInnerDriver
