@@ -13,21 +13,20 @@ variables:
 
 .install-dependencies: &install_dependencies |-
     apt-get -qqy update > /dev/null
-    apt-get -qqy install git wget > /dev/null
-    wget https://packages.microsoft.com/config/debian/13/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
-    dpkg -i packages-microsoft-prod.deb
-    rm packages-microsoft-prod.deb
-    apt-get -qqy update > /dev/null
+    apt-get -qqy install git wget libicu76 > /dev/null
 
 # Due to multiple dotnet versions being used in this CI, install-dotnet cannot
 # be placed in before_get_sources because version variable will be exapnded
 # only after hash calculation which results in hash collions and therefore
 # overlay mixups between different dotnet jobs.
 .install-dotnet: &install-dotnet |-
-    apt-get -qqy install dotnet-sdk-$CI_PARALLEL_NAME > /dev/null
+    wget https://dot.net/v1/dotnet-install.sh -O dotnet-install.sh
+    bash dotnet-install.sh --channel $CI_PARALLEL_NAME --install-dir /usr/share/dotnet > /dev/null
+    ln -s /usr/share/dotnet/dotnet /usr/bin/dotnet
 
 .dotnet-sdk-versions: &dotnet_sdk_versions
   - "10.0"
+  - "11.0"
 
 
 .test-migrant:
