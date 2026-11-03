@@ -27,8 +27,6 @@ variables:
     apt-get -qqy install dotnet-sdk-$CI_PARALLEL_NAME > /dev/null
 
 .dotnet-sdk-versions: &dotnet_sdk_versions
-  - "8.0"
-  - "9.0"
   - "10.0"
 
 
