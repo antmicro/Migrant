@@ -895,8 +895,8 @@ namespace Antmicro.Migrant
                     Serializer.surrogatesForObjects.AddGenericTemplate(type, new Func<Type, Delegate>(lt =>
                     {
                         var finalType = t.MakeGenericType(lt.GetGenericArguments());
-                        var generator = new CreateGenericSurrogateMethodGenerator(lt, finalType);
-                        return new Func<object, object>(o => generator.Generate()(null, o));
+                        var createSurrogate = new CreateGenericSurrogateMethodGenerator(lt, finalType).Generate();
+                        return new Func<object, object>(o => createSurrogate(null, o));
                     }));
                 }
             }
