@@ -274,6 +274,11 @@ namespace Antmicro.Migrant
             metadataBytes = null;
 
             var headerResult = TryReadHeader(stream, out unused, out disableStamping);
+            if(headerResult == DeserializationResult.WrongVersion)
+            {
+                // Format versions keep the header and metadata layout, so the caller can still tell what wrote the stream.
+                return TryReadMetadata(stream, out metadataBytes) == DeserializationResult.OK ? headerResult : DeserializationResult.MetadataCorrupted;
+            }
             if(headerResult != DeserializationResult.OK)
             {
                 return headerResult;
@@ -516,13 +521,9 @@ namespace Antmicro.Migrant
                 return DeserializationResult.WrongMagic;
             }
             var version = stream.ReadByte();
-            if(version != VersionNumber)
-            {
-                return DeserializationResult.WrongVersion;
-            }
             preserveReferences = stream.ReadByteOrThrow() != 0;
             disableStamping = stream.ReadByteOrThrow() == 0;
-            return DeserializationResult.OK;
+            return version == VersionNumber ? DeserializationResult.OK : DeserializationResult.WrongVersion;
         }
 
         private DeserializationResult TryReadMetadata(Stream stream, out byte[] metadataBytes)
